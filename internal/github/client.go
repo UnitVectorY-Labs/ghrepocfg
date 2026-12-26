@@ -45,7 +45,7 @@ func (e *APIError) Error() string {
 func (c *Client) request(ctx context.Context, method, path string, body any, out any) (http.Header, error) {
 	var r io.Reader
 	if body != nil {
-		b, err := json.Marshal(body)
+		b, err := json.Marshal(body, json.Deterministic(true))
 		if err != nil {
 			return nil, err
 		}
