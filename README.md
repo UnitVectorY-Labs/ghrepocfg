@@ -6,6 +6,8 @@ Declaratively manage, review, export, and synchronize GitHub repository settings
 
 `ghrepocfg` captures supported repository settings as literal YAML, previews drift with explicit access warnings, and applies only what changed. It also deploys committed, locally encrypted Actions, Agents, Codespaces, and Dependabot secrets through an explicit `secrets apply` command. It handles repository settings, custom properties, security controls, GitHub Actions policy, direct collaborators, team access, repository rulesets, deployment environments, Pages, labels, autolinks, and deploy keys in one standalone Go binary.
 
+Build reusable governance with `resolve`, which combines ordered literal configurations and optional policy constraints into one effective file. Review policy changes with the offline, semantic `diff` command before deciding whether to apply them.
+
 ```console
 $ ghrepocfg export --repo acme/reference --config .ghrepocfg.yaml
 Exported acme/reference to .ghrepocfg.yaml
@@ -50,12 +52,14 @@ Use `--repo owner/repo` and `--config PATH` to apply one portable configuration 
 ## Documentation
 
 - [Installation](docs/INSTALL.md)
-- [Usage](docs/USAGE.md)
+- [Command reference](docs/USAGE.md): [export](docs/commands/export.md), [resolve](docs/commands/resolve.md), [diff](docs/commands/diff.md), [apply](docs/commands/apply.md), [secrets apply](docs/commands/secrets-apply.md), [version](docs/commands/version.md), [help](docs/commands/help.md)
 - [Examples](docs/EXAMPLES.md)
 - [Configuration reference](docs/CONFIGURATION.md)
+- [Layered policy](docs/POLICY.md)
 - [Encrypted secrets](docs/SECRETS.md)
+- [Permissions](docs/PERMISSIONS.md)
 - [GitHub features](docs/GITHUB_FEATURES.md)
 - [How it works](docs/HOW_IT_WORKS.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-`ghrepocfg` targets GitHub.com and intentionally operates on exactly one repository per invocation. Multi-repository orchestration belongs in the shell, where the selection and rollout remain explicit.
+`export`, `apply`, and `secrets apply` target one GitHub.com repository per invocation; `resolve` and `diff` operate on local files. Multi-repository orchestration belongs in the shell, where the selection and rollout remain explicit.

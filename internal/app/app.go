@@ -49,6 +49,10 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer, version strin
 	case "help", "--help", "-h":
 		usage(stdout)
 		return exitOK
+	case "resolve":
+		return runResolve(args[1:], stdout, stderr)
+	case "diff":
+		return runDiff(args[1:], stdout, stderr)
 	case "secrets":
 		if len(args) < 2 || args[1] != "apply" {
 			return reportError(stderr, errors.New("expected secrets apply [flags]"))
@@ -59,7 +63,7 @@ func Run(args []string, stdin io.Reader, stdout, stderr io.Writer, version strin
 	case "export":
 		return runExport(args[1:], stdout, stderr)
 	default:
-		return reportError(stderr, fmt.Errorf("unknown command %q (expected apply, export, or secrets apply)", args[0]))
+		return reportError(stderr, fmt.Errorf("unknown command %q (expected apply, export, secrets apply, resolve, or diff)", args[0]))
 	}
 }
 
@@ -68,12 +72,14 @@ func usage(w io.Writer) {
   ghrepocfg export [--repo OWNER/REPO] [--config PATH] [--full] [--dry-run]
   ghrepocfg apply  [--repo OWNER/REPO] [--config PATH] [--dry-run] [-y]
   ghrepocfg secrets apply [--repo OWNER/REPO] [--config PATH] [--dry-run] [-y]
+  ghrepocfg resolve --layer FILE [--constraints FILE] [--layer FILE ...] [--output FILE]
+  ghrepocfg diff [--json] OLD.yaml NEW.yaml
 
 Common options:
   -R, --repo OWNER/REPO  target repository (or GHREPOCFG_REPO)
       --config PATH      YAML file (or GHREPOCFG_CONFIG)
   -v, --verbose          additional diagnostics
-      --json             structured dry-run output
+      --json             structured diff or dry-run output
       --strict           require complete reads and verified apply results
   -h, --help             show command help`)
 }
