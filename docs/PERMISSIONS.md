@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Permissions
-nav_order: 9
+nav_order: 10
 permalink: /permissions
 ---
 

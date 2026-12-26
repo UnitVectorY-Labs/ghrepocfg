@@ -7,7 +7,7 @@ permalink: /
 
 # ghrepocfg
 
-Declaratively export, review, and reconcile GitHub repository settings from one portable YAML file.
+Declaratively export, review, layer, compare, and reconcile GitHub repository settings from portable YAML files.
 
 **ghrepocfg** turns repository governance into a code-reviewable contract. It manages repository behavior, custom properties, security features, GitHub Actions policy, direct collaborators, team access, repository rulesets, deployment environments, Pages, labels, autolinks, and deploy keys while keeping every proposed change visible before it is applied.
 
@@ -18,6 +18,8 @@ Manage deployment approvals, cloud identity claims, build retention, and release
 ## Key Features
 
 - **Desired-state configuration** — only fields present in YAML are managed
+- **Layered policy resolution** — materialize ordered literal layers and optional lock constraints locally with [`resolve`](commands/resolve.md)
+- **Offline semantic diff** — compare materialized configurations with human or JSON output using [`diff`](commands/diff.md)
 - **Permission-aware operation** — keep independent work moving, with clear warnings for inaccessible attributes
 - **Optional strict mode** — require complete exports and verify every managed value after apply
 - **Reviewable drift plans** — inspect every addition, modification, and removal before applying
@@ -31,6 +33,6 @@ Manage deployment approvals, cloud identity claims, build retention, and release
 - **Single binary** — calls GitHub directly with no runtime dependency on the GitHub CLI
 
 {: .highlight }
-**ghrepocfg** manages exactly one GitHub.com repository per invocation. Use a shell loop or CI matrix when applying the same configuration to multiple repositories.
+`export`, `apply`, and `secrets apply` manage exactly one GitHub.com repository per invocation; `resolve` and `diff` operate strictly on local files. Use a shell loop or CI matrix when applying the same configuration to multiple repositories.
 
-See [Permissions and partial access](PERMISSIONS.md) for token requirements and `--strict` behavior.
+See the [Command Reference](USAGE.md) for every command, [Layered Policy](POLICY.md) for layer composition and constraints, and [Permissions and partial access](PERMISSIONS.md) for token requirements and `--strict` behavior.
